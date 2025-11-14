@@ -9,7 +9,7 @@
 
 <div class="sort-buttons-fullwidth" style="margin-bottom: 20px;">
     <a href="{% url 'index' %}" class="btn">Новые</a>
-    <a href="{% url 'hot' %}" class="btn btn-active">Популярные</a>
+    <a href="#" class="btn btn-active">Популярные</a>
 </div>
 
 <div class="questions">
@@ -28,7 +28,7 @@
             <div class="question-meta">
                 <span class="answers-count">{{ question.answers_count }} ответов</span>
                 <div class="tags">
-                    {% for tag in question.tags %}
+                    {% for tag in question.tags.all %}
                     <a href="{% url 'tag' tag_name=tag.name %}" class="tag">{{ tag.name }}</a>
                     {% endfor %}
                 </div>

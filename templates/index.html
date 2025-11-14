@@ -28,7 +28,7 @@
             <div class="question-meta">
                 <span class="answers-count">{{ question.answers_count }} ответов</span>
                 <div class="tags">
-                    {% for tag in question.tags %}
+                    {% for tag in question.tags.all %}
                     <a href="{% url 'tag' tag_name=tag.name %}" class="tag">{{ tag.name }}</a>
                     {% endfor %}
                 </div>

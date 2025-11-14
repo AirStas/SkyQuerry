@@ -16,7 +16,7 @@
             <div class="question-meta">
                 <span class="answers-count">{{ question.answers_count }} ответов</span>
                 <div class="tags">
-                    {% for tag in question.tags %}
+                    {% for tag in question.tags.all %}
                     <a href="{% url 'tag' tag_name=tag.name %}" class="tag">{{ tag.name }}</a>
                     {% endfor %}
                 </div>
@@ -37,7 +37,7 @@
             </div>
             <div class="answer-content">
                 <div class="answer-header">
-                    <img src="/static/img/user_temp.png" alt="User" class="user-avatar">
+                    <img src="https://via.placeholder.com/32" alt="User" class="user-avatar">
                     <span class="user-name">{{ answer.author.user.username }}</span>
                     <span class="answer-date">{{ answer.created_at|timesince }} назад</span>
                 </div>

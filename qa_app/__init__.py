@@ -1,0 +1,1 @@
+default_app_config = 'qa_app.apps.QaAppConfig'
