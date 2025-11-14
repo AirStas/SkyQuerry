@@ -1,151 +1,46 @@
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Популярные вопросы - SkyQuerry</title>
-    <link rel="stylesheet" href="../static/css/style.css">
-</head>
-<body>
-    <div class="layout">
-        <header class="header">
-            <div class="container">
-                <div class="header-content">
-                    <a href="index.html" class="logo">
-                        <img src="../static/img/logo.png" alt="SkyQuerry" class="logo-img">
-                        <span class="logo-text">SkyQuerry</span>
-                    </a>
-                    <div class="search">
-                        <form class="search-form" action="search.html" method="get">
-                            <input type="text" name="q" placeholder="Поиск..." class="search-input">
-                            <button type="submit" class="search-btn">Найти</button>
-                        </form>
-                    </div>
-                    <div class="auth-buttons">
-                        <a href="ask.html" class="btn btn-register" style="margin-right: 10px;">Задать вопрос</a>
-                        <a href="login.html" class="btn btn-login">Войти</a>
-                        <a href="signup.html" class="btn btn-register">Регистрация</a>
-                    </div>
+{% extends 'base.html' %}
+
+{% block title %}Популярные вопросы - SkyQuerry{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>Популярные вопросы</h1>
+</div>
+
+<div class="sort-buttons-fullwidth" style="margin-bottom: 20px;">
+    <a href="{% url 'index' %}" class="btn">Новые</a>
+    <a href="{% url 'hot' %}" class="btn btn-active">Популярные</a>
+</div>
+
+<div class="questions">
+    {% for question in page.object_list %}
+    <div class="question-card">
+        <div class="question-votes">
+            <button class="vote-btn upvote">↑</button>
+            <span class="vote-count">{{ question.votes }}</span>
+            <button class="vote-btn downvote">↓</button>
+        </div>
+        <div class="question-content">
+            <h2 class="question-title">
+                <a href="{% url 'question' question_id=question.id %}">{{ question.title }}</a>
+            </h2>
+            <p class="question-text">{{ question.text }}</p>
+            <div class="question-meta">
+                <span class="answers-count">{{ question.answers_count }} ответов</span>
+                <div class="tags">
+                    {% for tag in question.tags %}
+                    <a href="{% url 'tag' tag_name=tag.name %}" class="tag">{{ tag.name }}</a>
+                    {% endfor %}
                 </div>
+                <span class="question-date question-date-newline">{{ question.created_at|timesince }} назад</span>
             </div>
-        </header>
-
-        <main class="main">
-            <div class="container">
-                <div class="main-layout">
-                    <div class="content">
-                        <div class="page-header">
-                            <h1>Популярные вопросы</h1>
-                        </div>
-
-                        <div class="sort-buttons-fullwidth" style="margin-bottom: 20px;">
-                            <a href="index.html" class="btn">Новые</a>
-                            <a href="hot.html" class="btn btn-active">Популярные</a>
-                        </div>
-
-                        <div class="questions">
-                            <div class="question-card">
-                                <div class="question-votes">
-                                    <button class="vote-btn upvote">↑</button>
-                                    <span class="vote-count">42</span>
-                                    <button class="vote-btn downvote">↓</button>
-                                </div>
-                                <div class="question-content">
-                                    <h2 class="question-title">
-                                        <a href="question.html">Лучшие практики для посадки в сложных метеоусловиях</a>
-                                    </h2>
-                                    <p class="question-text">Какие техники и рекомендации существуют для безопасной посадки при сильном боковом ветре и плохой видимости?</p>
-                                    <div class="question-meta">
-                                        <span class="answers-count">25 ответов</span>
-                                        <div class="tags">
-                                            <a href="tag.html" class="tag">пилотирование</a>
-                                            <a href="tag.html" class="tag">безопасность</a>
-                                            <a href="tag.html" class="tag">метеорология</a>
-                                        </div>
-                                        <span class="question-date question-date-newline">1 день назад</span>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div class="question-card">
-                                <div class="question-votes">
-                                    <button class="vote-btn upvote">↑</button>
-                                    <span class="vote-count">38</span>
-                                    <button class="vote-btn downvote">↓</button>
-                                </div>
-                                <div class="question-content">
-                                    <h2 class="question-title">
-                                        <a href="question.html">Обзор систем автопилота в современных авиалайнерах</a>
-                                    </h2>
-                                    <p class="question-text">Сравнение систем автопилота Boeing vs Airbus: преимущества, недостатки и особенности использования.</p>
-                                    <div class="question-meta">
-                                        <span class="answers-count">18 ответов</span>
-                                        <div class="tags">
-                                            <a href="tag.html" class="tag">boeing</a>
-                                            <a href="tag.html" class="tag">airbus</a>
-                                            <a href="tag.html" class="tag">навигация</a>
-                                        </div>
-                                        <span class="question-date question-date-newline">2 дня назад</span>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="pagination">
-                            <a href="#" class="page-btn active">1</a>
-                            <a href="#" class="page-btn">2</a>
-                            <a href="#" class="page-btn">3</a>
-                            <span class="page-dots">...</span>
-                            <a href="#" class="page-btn">10</a>
-                        </div>
-                    </div>
-
-                    <aside class="sidebar">
-                        <div class="sidebar-block">
-                            <h3>Популярные теги</h3>
-                            <div class="tags">
-                                <a href="tag.html" class="tag">авиация</a>
-                                <a href="tag.html" class="tag">пилотирование</a>
-                                <a href="tag.html" class="tag">аэродинамика</a>
-                                <a href="tag.html" class="tag">двигатели</a>
-                                <a href="tag.html" class="tag">навигация</a>
-                                <a href="tag.html" class="tag">метеорология</a>
-                                <a href="tag.html" class="tag">аэропорты</a>
-                                <a href="tag.html" class="tag">безопасность</a>
-                            </div>
-                        </div>
-
-                        <div class="sidebar-block">
-                            <h3>Лучшие пилоты</h3>
-                            <div class="users">
-                                <div class="user">
-                                    <img src="../static/img/user_temp.png" alt="User" class="user-avatar">
-                                    <a href="profile.html" class="user-name">stanislavkholkin</a>
-                                </div>
-                                <div class="user">
-                                    <img src="../static/img/user_temp.png" alt="User" class="user-avatar">
-                                    <a href="profile.html" class="user-name">pilot_user</a>
-                                </div>
-                                <div class="user">
-                                    <img src="../static/img/user_temp.png" alt="User" class="user-avatar">
-                                    <a href="profile.html" class="user-name">aviation_expert</a>
-                                </div>
-                                <div class="user">
-                                    <img src="../static/img/user_temp.png" alt="User" class="user-avatar">
-                                    <a href="profile.html" class="user-name">flight_instructor</a>
-                                </div>
-                            </div>
-                        </div>
-                    </aside>
-                </div>
-            </div>
-        </main>
-
-        <footer class="footer">
-            <div class="container">
-                <p>&copy; 2025 SkyQuerry. Все права защищены.</p>
-            </div>
-        </footer>
+        </div>
     </div>
-</body>
-</html>
+    {% empty %}
+    <p>Популярных вопросов пока нет.</p>
+    {% endfor %}
+</div>
+
+{% include 'pagination.html' with page=page %}
+
+{% endblock %}

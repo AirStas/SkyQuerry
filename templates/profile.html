@@ -1,153 +1,54 @@
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Профиль stanislavkholkin - SkyQuerry</title>
-    <link rel="stylesheet" href="../static/css/style.css">
-</head>
-<body>
-    <div class="layout">
-        <header class="header">
-            <div class="container">
-                <div class="header-content">
-                    <a href="index.html" class="logo">
-                        <img src="../static/img/logo.png" alt="SkyQuerry" class="logo-img">
-                        <span class="logo-text">SkyQuerry</span>
-                    </a>
-                    <div class="search">
-                        <form class="search-form" action="search.html" method="get">
-                            <input type="text" name="q" placeholder="Поиск..." class="search-input">
-                            <button type="submit" class="search-btn">Найти</button>
-                        </form>
-                    </div>
-                    <div class="auth-buttons">
-                        <a href="ask.html" class="btn btn-register" style="margin-right: 10px;">Задать вопрос</a>
-                        <a href="login.html" class="btn btn-login">Войти</a>
-                        <a href="signup.html" class="btn btn-register">Регистрация</a>
-                    </div>
-                </div>
-            </div>
-        </header>
+{% extends 'base.html' %}
+{% load static %}
 
-        <main class="main">
-            <div class="container">
-                <div class="main-layout">
-                    <div class="content">
-                        <div class="profile-page">
-                            <div class="profile-header">
-                                <div class="profile-avatar">
-                                    <img src="../static/img/user_temp.png" alt="stanislavkholkin" class="avatar-square">
-                                </div>
-                                <div class="profile-info">
-                                    <h1>stanislavkholkin</h1>
-                                    <p class="profile-stats">
-                                        Репутация: 1250 • Вопросов: 8 • Ответов: 23
-                                    </p>
-                                </div>
-                            </div>
+{% block title %}Профиль {{ username }} - SkyQuerry{% endblock %}
 
-                            <div class="user-questions">
-                                <h2>Вопросы пользователя</h2>
-                                <div class="question-card">
-                                    <div class="question-votes">
-                                        <button class="vote-btn upvote">↑</button>
-                                        <span class="vote-count">15</span>
-                                        <button class="vote-btn downvote">↓</button>
-                                    </div>
-                                    <div class="question-content">
-                                        <h2 class="question-title">
-                                            <a href="question.html">Как правильно выполнять предполетный осмотр самолета?</a>
-                                        </h2>
-                                        <p class="question-text">Ищу подробное руководство по предполетному осмотру для начинающих пилотов. Какие основные системы нужно проверять?</p>
-                                        <div class="question-meta">
-                                            <span class="answers-count">8 ответов</span>
-                                            <div class="tags">
-                                                <a href="tag.html" class="tag">безопасность</a>
-                                                <a href="tag.html" class="tag">пилотирование</a>
-                                                <a href="tag.html" class="tag">авиация</a>
-                                            </div>
-                                            <span class="question-date question-date-newline">2 часа назад</span>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <div class="question-card">
-                                    <div class="question-votes">
-                                        <button class="vote-btn upvote">↑</button>
-                                        <span class="vote-count">7</span>
-                                        <button class="vote-btn downvote">↓</button>
-                                    </div>
-                                    <div class="question-content">
-                                        <h2 class="question-title">
-                                            <a href="question.html">Рекомендации по выбору летной школы</a>
-                                        </h2>
-                                        <p class="question-text">На что обращать внимание при выборе летной школы для получения PPL? Какие документы должны быть у школы?</p>
-                                        <div class="question-meta">
-                                            <span class="answers-count">5 ответов</span>
-                                            <div class="tags">
-                                                <a href="tag.html" class="tag">обучение</a>
-                                                <a href="tag.html" class="tag">лицензия</a>
-                                            </div>
-                                            <span class="question-date question-date-newline">1 день назад</span>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div class="pagination">
-                                <a href="#" class="page-btn active">1</a>
-                                <a href="#" class="page-btn">2</a>
-                            </div>
-                        </div>
-                    </div>
-
-                    <aside class="sidebar">
-                        <div class="sidebar-block">
-                            <h3>Популярные теги</h3>
-                            <div class="tags">
-                                <a href="tag.html" class="tag">авиация</a>
-                                <a href="tag.html" class="tag">пилотирование</a>
-                                <a href="tag.html" class="tag">аэродинамика</a>
-                                <a href="tag.html" class="tag">двигатели</a>
-                                <a href="tag.html" class="tag">навигация</a>
-                                <a href="tag.html" class="tag">метеорология</a>
-                                <a href="tag.html" class="tag">аэропорты</a>
-                                <a href="tag.html" class="tag">безопасность</a>
-                            </div>
-                        </div>
-
-                        <div class="sidebar-block">
-                            <h3>Лучшие пилоты</h3>
-                            <div class="users">
-                                <div class="user">
-                                    <img src="../static/img/user_temp.png" alt="User" class="user-avatar">
-                                    <a href="profile.html" class="user-name">stanislavkholkin</a>
-                                </div>
-                                <div class="user">
-                                    <img src="../static/img/user_temp.png" alt="User" class="user-avatar">
-                                    <a href="profile.html" class="user-name">pilot_user</a>
-                                </div>
-                                <div class="user">
-                                    <img src="../static/img/user_temp.png" alt="User" class="user-avatar">
-                                    <a href="profile.html" class="user-name">aviation_expert</a>
-                                </div>
-                                <div class="user">
-                                    <img src="../static/img/user_temp.png" alt="User" class="user-avatar">
-                                    <a href="profile.html" class="user-name">flight_instructor</a>
-                                </div>
-                            </div>
-                        </div>
-                    </aside>
-                </div>
-            </div>
-        </main>
-
-        <footer class="footer">
-            <div class="container">
-                <p>&copy; 2025 SkyQuerry. Все права защищены.</p>
-            </div>
-        </footer>
+{% block content %}
+<div class="profile-page">
+    <div class="profile-header">
+        <div class="profile-avatar">
+            <img src="{% static 'img/user_temp.png' %}" alt="{{ username }}" class="avatar-square">
+        </div>
+        <div class="profile-info">
+            <h1>{{ username }}</h1>
+            <p class="profile-stats">
+                Репутация: {{ profile.reputation }} •
+                Вопросов: {{ questions_count }} •
+                Ответов: {{ answers_count }}
+            </p>
+        </div>
     </div>
-</body>
-</html>
+
+    <div class="user-questions">
+        <h2>Вопросы пользователя</h2>
+        {% for question in page.object_list %}
+        <div class="question-card">
+            <div class="question-votes">
+                <button class="vote-btn upvote">↑</button>
+                <span class="vote-count">{{ question.votes }}</span>
+                <button class="vote-btn downvote">↓</button>
+            </div>
+            <div class="question-content">
+                <h2 class="question-title">
+                    <a href="{% url 'question' question_id=question.id %}">{{ question.title }}</a>
+                </h2>
+                <p class="question-text">{{ question.text }}</p>
+                <div class="question-meta">
+                    <span class="answers-count">{{ question.answers_count }} ответов</span>
+                    <div class="tags">
+                        {% for tag in question.tags %}
+                        <a href="{% url 'tag' tag_name=tag.name %}" class="tag">{{ tag.name }}</a>
+                        {% endfor %}
+                    </div>
+                    <span class="question-date question-date-newline">{{ question.created_at|timesince }} назад</span>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <p>У пользователя пока нет вопросов.</p>
+        {% endfor %}
+    </div>
+
+    {% include 'pagination.html' with page=page %}
+</div>
+{% endblock %}

@@ -815,3 +815,11 @@ body {
     padding: 15px 0;
     gap: 30px;
 }
+
+.user-questions .question-card {
+    margin-bottom: 25px;
+}
+
+.user-questions .question-card:last-child {
+    margin-bottom: 0;
+}

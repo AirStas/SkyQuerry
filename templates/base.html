@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}SkyQuerry{% endblock %}</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <div class="layout">
+        <header class="header">
+            <div class="container">
+                <div class="header-content">
+                    <a href="{% url 'index' %}" class="logo">
+                        <img src="{% static 'img/logo.png' %}" alt="SkyQuerry" class="logo-img">
+                        <span class="logo-text">SkyQuerry</span>
+                    </a>
+                    <div class="search">
+                        <form class="search-form" action="{% url 'search' %}" method="get">
+                            <input type="text" name="q" placeholder="Поиск..." class="search-input">
+                            <button type="submit" class="search-btn">Найти</button>
+                        </form>
+                    </div>
+                    <div class="auth-buttons">
+                        <a href="{% url 'ask' %}" class="btn btn-register" style="margin-right: 10px;">Задать вопрос</a>
+                        <a href="{% url 'login' %}" class="btn btn-login">Войти</a>
+                        <a href="{% url 'signup' %}" class="btn btn-register">Регистрация</a>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main class="main">
+            <div class="container">
+                <div class="main-layout">
+                    <div class="content">
+                        {% block content %}
+                        {% endblock %}
+                    </div>
+
+                    <aside class="sidebar">
+                        <!-- Популярные теги -->
+                        <div class="sidebar-block">
+                            <h3>Популярные теги</h3>
+                            <div class="tags">
+                                <a href="{% url 'tag' tag_name='авиация' %}" class="tag">авиация</a>
+                                <a href="{% url 'tag' tag_name='пилотирование' %}" class="tag">пилотирование</a>
+                                <a href="{% url 'tag' tag_name='аэродинамика' %}" class="tag">аэродинамика</a>
+                                <a href="{% url 'tag' tag_name='двигатели' %}" class="tag">двигатели</a>
+                                <a href="{% url 'tag' tag_name='навигация' %}" class="tag">навигация</a>
+                                <a href="{% url 'tag' tag_name='метеорология' %}" class="tag">метеорология</a>
+                                <a href="{% url 'tag' tag_name='аэропорты' %}" class="tag">аэропорты</a>
+                                <a href="{% url 'tag' tag_name='безопасность' %}" class="tag">безопасность</a>
+                            </div>
+                        </div>
+
+                        <!-- Лучшие пользователи -->
+                        <div class="sidebar-block">
+                            <h3>Лучшие пилоты</h3>
+                            <div class="users">
+                                <div class="user">
+                                    <img src="{% static 'img/user_temp.png' %}" alt="User" class="user-avatar">
+                                    <a href="{% url 'profile' username='stanislavkholkin' %}" class="user-name">stanislavkholkin</a>
+                                </div>
+                                <div class="user">
+                                    <img src="{% static 'img/user_temp.png' %}" alt="User" class="user-avatar">
+                                    <a href="{% url 'profile' username='stanislavkholkin' %}" class="user-name">stanislavkholkin</a>
+                                </div>
+                                <div class="user">
+                                    <img src="{% static 'img/user_temp.png' %}" alt="User" class="user-avatar">
+                                    <a href="{% url 'profile' username='stanislavkholkin' %}" class="user-name">stanislavkholkin</a>
+                                </div>
+                                <div class="user">
+                                    <img src="{% static 'img/user_temp.png' %}" alt="User" class="user-avatar">
+                                    <a href="{% url 'profile' username='stanislavkholkin' %}" class="user-name">stanislavkholkin</a>
+                                </div>
+                            </div>
+                        </div>
+                    </aside>
+                </div>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <div class="container">
+                <p>&copy; 2025 SkyQuerry. Все права защищены.</p>
+            </div>
+        </footer>
+    </div>
+</body>
+</html>
