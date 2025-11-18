@@ -56,13 +56,14 @@ def search(request):
 
 def profile(request, username):
     user_obj = get_object_or_404(User, username=username)
+
     profile_obj = user_obj.profile
 
-    user_questions = Question.objects.filter(author=profile_obj)
+    user_questions = Question.objects.filter(author=user_obj)
     page = paginate(user_questions, request, per_page=10)
 
     questions_count = user_questions.count()
-    answers_count = Answer.objects.filter(author=profile_obj).count()
+    answers_count = Answer.objects.filter(author=user_obj).count()
 
     return render(request, 'profile.html', {
         'username': username,
@@ -83,3 +84,15 @@ def login(request):
 
 def signup(request):
     return render(request, 'signup.html')
+
+
+def bad_request(request, exception):
+    return render(request, '400.html', status=400)
+
+
+def page_not_found(request, exception):
+    return render(request, '404.html', status=404)
+
+
+def server_error(request):
+    return render(request, '500.html', status=500)

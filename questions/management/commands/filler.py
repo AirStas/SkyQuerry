@@ -1,6 +1,6 @@
 from django.core.management.base import BaseCommand
 from django.contrib.auth.models import User
-from qa_app.models import Profile, Tag, Question, Answer, QuestionLike, AnswerLike
+from questions.models import Profile, Tag, Question, Answer, QuestionLike, AnswerLike
 import random
 from datetime import timedelta
 from django.utils import timezone
@@ -75,10 +75,7 @@ class Command(BaseCommand):
                 email=email,
                 password='password123'
             )
-            profile = user.profile
-            profile.reputation = random.randint(0, 1000)
-            profile.save()
-            users.append(profile)
+            users.append(user)
 
         self.stdout.write(f'Создано {len(users)} пользователей')
 
@@ -168,12 +165,12 @@ class Command(BaseCommand):
 
         question_likes_created = 0
         for i in range(question_likes_count):
-            user_profile = random.choice(users)
+            user = random.choice(users)
             question = random.choice(questions)
 
-            if not QuestionLike.objects.filter(user=user_profile, question=question).exists():
+            if not QuestionLike.objects.filter(user=user, question=question).exists():
                 QuestionLike.objects.create(
-                    user=user_profile,
+                    user=user,
                     question=question,
                     value=random.choice([1, -1])
                 )
@@ -183,12 +180,12 @@ class Command(BaseCommand):
 
         answer_likes_created = 0
         for i in range(answer_likes_count):
-            user_profile = random.choice(users)
+            user = random.choice(users)
             answer = random.choice(answers)
 
-            if not AnswerLike.objects.filter(user=user_profile, answer=answer).exists():
+            if not AnswerLike.objects.filter(user=user, answer=answer).exists():
                 AnswerLike.objects.create(
-                    user=user_profile,
+                    user=user,
                     answer=answer,
                     value=random.choice([1, -1])
                 )

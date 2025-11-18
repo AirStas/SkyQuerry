@@ -1,7 +1,7 @@
 from django.core.management.base import BaseCommand
 from django.contrib.auth.models import User
 from django.db import transaction
-from qa_app.models import Profile, Tag, Question, Answer, QuestionLike, AnswerLike
+from questions.models import Profile, Tag, Question, Answer, QuestionLike, AnswerLike
 
 
 class Command(BaseCommand):

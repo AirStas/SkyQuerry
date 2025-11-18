@@ -15,9 +15,25 @@ Including another URLconf
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
 from django.contrib import admin
+from django.conf import settings
 from django.urls import path, include
+from questions import views
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('', include('qa_app.urls'))
+    path('', include('questions.urls')),
 ]
+
+# Тестовые маршруты для ошибок
+if settings.DEBUG:
+    import debug_toolbar
+    urlpatterns = [path('__debug__/', include(debug_toolbar.urls))] + urlpatterns
+    urlpatterns += [
+        path('test/400/', views.bad_request, kwargs={'exception': Exception("Test 400")}),
+        path('test/404/', views.page_not_found, kwargs={'exception': Exception("Test 404")}),
+        path('test/500/', views.server_error),
+    ]
+
+handler400 = 'questions.views.bad_request'
+handler404 = 'questions.views.page_not_found'
+handler500 = 'questions.views.server_error'
