@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Профиль {{ username }} - SkyQuerry{% endblock %}
+
+{% block content %}
+<div class="profile-page">
+    <div class="profile-header">
+        <div class="profile-avatar">
+            <img src="{% static 'img/user_temp.png' %}" alt="{{ username }}" class="avatar-square">
+        </div>
+        <div class="profile-info">
+            <h1>{{ username }}</h1>
+            <p class="profile-stats">
+                Репутация: {{ profile.reputation }} •
+                Вопросов: {{ questions_count }} •
+                Ответов: {{ answers_count }}
+            </p>
+        </div>
+    </div>
+
+    <div class="user-questions">
+        <h2>Вопросы пользователя</h2>
+        {% for question in page.object_list %}
+        <div class="question-card">
+            <div class="question-votes">
+                <button class="vote-btn upvote">↑</button>
+                <span class="vote-count">{{ question.votes }}</span>
+                <button class="vote-btn downvote">↓</button>
+            </div>
+            <div class="question-content">
+                <h2 class="question-title">
+                    <a href="{% url 'question' question_id=question.id %}">{{ question.title }}</a>
+                </h2>
+                <p class="question-text">{{ question.text }}</p>
+                <div class="question-meta">
+                    <span class="answers-count">{{ question.answers_count }} ответов</span>
+                    <div class="tags">
+                        {% for tag in question.tags.all %}
+                        <a href="{% url 'tag' tag_name=tag.name %}" class="tag">{{ tag.name }}</a>
+                        {% endfor %}
+                    </div>
+                    <span class="question-date question-date-newline">{{ question.created_at|timesince }} назад</span>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <p>У пользователя пока нет вопросов.</p>
+        {% endfor %}
+    </div>
+
+    {% include 'pagination.html' with page=page %}
+</div>
+{% endblock %}

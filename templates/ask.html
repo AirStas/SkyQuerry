@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+
+{% block title %}Задать вопрос - SkyQuerry{% endblock %}
+
+{% block content %}
+<div class="ask-page">
+    <h1>Задать вопрос</h1>
+    
+    <form class="ask-form">
+        <div class="form-group">
+            <label for="question-title">Заголовок вопроса</label>
+            <input type="text" id="question-title" placeholder="Сформулируйте ваш вопрос четко и ясно" class="form-input">
+            <div class="form-hint">Будьте конкретны и представьте проблему ясно</div>
+        </div>
+
+        <div class="form-group">
+            <label for="question-text">Текст вопроса</label>
+            <textarea id="question-text" placeholder="Опишите проблему подробно. Что вы уже пробовали? Какие конкретно трудности возникли?" class="form-textarea"></textarea>
+            <div class="form-hint">Чем подробнее опишете проблему, тем точнее будут ответы</div>
+        </div>
+
+        <div class="form-group">
+            <label for="question-tags">Теги</label>
+            <input type="text" id="question-tags" placeholder="центровка, boeing, безопасность" class="form-input">
+            <div class="form-hint">Добавьте до 3 тегов через запятую</div>
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="btn btn-register">Опубликовать вопрос</button>
+        </div>
+    </form>
+</div>
+{% endblock %}

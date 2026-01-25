@@ -1,0 +1,9 @@
+{
+    "SECRET_KEY": "secret_key",
+    "DEBUG": true,
+    "DB_NAME": "psql_database_name",
+    "DB_USER": "psql_database_user_name",
+    "DB_PASSWORD": "psql_database_password",
+    "DB_HOST": "psql_database_host",
+    "DB_PORT": "psql_database_port"
+}

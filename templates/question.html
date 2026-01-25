@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ question.title }} - SkyQuerry{% endblock %}
+
+{% block content %}
+<div class="question-detail">
+    <div class="question-card detailed">
+        <div class="question-votes">
+            <button class="vote-btn upvote">↑</button>
+            <span class="vote-count">{{ question.votes }}</span>
+            <button class="vote-btn downvote">↓</button>
+        </div>
+        <div class="question-content">
+            <h1 class="question-title">{{ question.title }}</h1>
+            <p class="question-text">{{ question.text }}</p>
+            <div class="question-meta">
+                <span class="answers-count">{{ question.answers_count }} ответов</span>
+                <div class="tags">
+                    {% for tag in question.tags.all %}
+                    <a href="{% url 'tag' tag_name=tag.name %}" class="tag">{{ tag.name }}</a>
+                    {% endfor %}
+                </div>
+                <span class="question-date question-date-newline">{{ question.created_at|timesince }} назад</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="answers-section">
+        <h2 class="answers-title">Ответы ({{ answers_page.paginator.count }})</h2>
+
+        {% for answer in answers_page.object_list %}
+        <div class="answer-card">
+            <div class="answer-votes">
+                <button class="vote-btn upvote">↑</button>
+                <span class="vote-count">{{ answer.votes }}</span>
+                <button class="vote-btn downvote">↓</button>
+            </div>
+            <div class="answer-content">
+                <div class="answer-header">
+                    <img src="{% static 'img/user_temp.png' %}" alt="User" class="user-avatar">
+                    <span class="user-name">{{ answer.author.user.username }}</span>
+                    <span class="answer-date">{{ answer.created_at|timesince }} назад</span>
+                </div>
+                <p class="answer-text">{{ answer.text }}</p>
+            </div>
+        </div>
+        {% empty %}
+        <p>На этот вопрос пока нет ответов. Будьте первым!</p>
+        {% endfor %}
+    </div>
+
+    {% include 'pagination.html' with page=answers_page %}
+
+    <div class="answer-form-section">
+        <h3>Ваш ответ</h3>
+        <form class="answer-form">
+            <textarea placeholder="Введите ваш ответ..." class="answer-textarea"></textarea>
+            <button type="submit" class="btn btn-register">Ответить</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

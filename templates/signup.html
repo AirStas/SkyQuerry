@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Регистрация - SkyQuerry{% endblock %}
+
+{% block content %}
+<div class="auth-page">
+    <div class="auth-container">
+        <h1>Регистрация в SkyQuerry</h1>
+        
+        <form class="auth-form">
+            <div class="form-group">
+                <label for="username">Имя пользователя</label>
+                <div class="input-with-avatar">
+                    <img src="{% static 'img/user_temp.png' %}" alt="User" class="input-avatar">
+                    <input type="text" id="username" placeholder="Придумайте имя пользователя" class="form-input">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email</label>
+                <div class="input-with-avatar">
+                    <img src="{% static 'img/mail.png' %}" alt="Email" class="input-avatar">
+                    <input type="email" id="email" placeholder="Введите ваш email" class="form-input">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Пароль</label>
+                <div class="input-with-avatar">
+                    <img src="{% static 'img/key.png' %}" alt="Password" class="input-avatar">
+                    <input type="password" id="password" placeholder="Придумайте пароль" class="form-input">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="password-confirm">Подтверждение пароля</label>
+                <div class="input-with-avatar">
+                    <img src="{% static 'img/key.png' %}" alt="Password" class="input-avatar">
+                    <input type="password" id="password-confirm" placeholder="Повторите пароль" class="form-input">
+                </div>
+            </div>
+
+            <div class="form-actions-centered" style="text-align: center;">
+                <button type="submit" class="btn btn-register btn-large" style="width: 250px; padding: 12px;">Зарегистрироваться</button>
+            </div>
+
+            <div class="auth-links">
+                <a href="{% url 'login' %}">Уже есть аккаунт? Войти</a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

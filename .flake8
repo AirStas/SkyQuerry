@@ -1,0 +1,15 @@
+[flake8]
+max-line-length = 79
+exclude = 
+    migrations,
+    __pycache__,
+    venv,
+    .git,
+    *.pyc,
+    manage.py
+ignore = 
+    E203
+    W503
+    E501
+    F401
+    E402
